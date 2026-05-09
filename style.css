@@ -1,0 +1,746 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+html{
+    scroll-behavior: smooth;
+}
+
+body{
+    overflow-x: hidden;
+    background: #ffffff;
+}
+
+/* OFFER BAR */
+
+.offer-bar{
+    background: #0f172a;
+    color: white;
+    padding: 14px;
+    text-align: center;
+    position: relative;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.close-btn{
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    font-size: 24px;
+}
+
+/* NAVBAR */
+
+.navbar{
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    background: white;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 20px 50px;
+
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.logo{
+    font-size: 35px;
+    font-weight: 800;
+}
+
+.nav-links{
+    list-style: none;
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.nav-links a{
+    text-decoration: none;
+    color: #111827;
+    font-size: 18px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active{
+    border-bottom: 2px solid black;
+}
+
+/* HERO */
+
+.hero{
+    position: relative;
+    height: 85vh;
+    overflow: hidden;
+    background: #0f172a;
+}
+
+.slider{
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.slides{
+    display: flex;
+    height: 100%;
+    transition: transform 0.7s ease-in-out;
+}
+
+.slide{
+    min-width: 100%;
+    height: 100%;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.slide img{
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #0f172a;
+}
+
+
+.hero-overlay{
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+}
+
+.hero-content{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%,-50%);
+
+    text-align: center;
+    color: white;
+    width: 90%;
+}
+
+.hero-content h1{
+    font-size: clamp(40px,8vw,80px);
+    font-weight: 800;
+}
+
+.hero-content p{
+    font-size: clamp(18px,4vw,30px);
+    margin-top: 10px;
+}
+
+.hero-content button{
+    margin-top: 20px;
+}
+
+button{
+    padding: 14px 25px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background: black;
+    color: white;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+button:hover{
+    transform: translateY(-3px);
+    opacity: 0.9;
+}
+
+.prev-1,
+.next-1{
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+
+    background: rgba(255,255,255,0.3);
+
+    width: 50px;
+    height: 50px;
+
+    border-radius: 50%;
+    font-size: 25px;
+}
+
+.prev-1{
+    left: 20px;
+}
+
+.next-1{
+    right: 20px;
+}
+
+/* BRAND */
+
+.brand{
+    padding: 60px 50px;
+}
+
+.brand h1{
+    font-size: 45px;
+    margin-bottom: 40px;
+}
+
+.icons1{
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(120px,1fr));
+    gap: 30px;
+    text-align: center;
+}
+
+.icons1 i{
+    font-size: 70px;
+    margin-bottom: 15px;
+}
+
+/* FEATURES */
+
+.features{
+    padding: 60px 50px;
+}
+
+.top-text{
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+}
+
+.top-text h1{
+    font-size: 45px;
+}
+
+.top-text p{
+    font-size: 20px;
+}
+
+.feature-container{
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+    gap: 25px;
+}
+
+.card{
+    background: #f1f5f9;
+    padding: 25px;
+    border-radius: 15px;
+    transition: 0.3s;
+}
+
+.card:hover{
+    transform: translateY(-10px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.icon{
+    font-size: 60px;
+    margin-bottom: 15px;
+}
+
+.card h3{
+    margin-bottom: 10px;
+}
+
+/* NEW ARRIVALS */
+
+.new-arrivals{
+    padding: 60px 50px;
+}
+
+.new-arrivals h1{
+    font-size: 45px;
+    margin-bottom: 30px;
+}
+
+.a-products{
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+    gap: 25px;
+}
+
+.a-card{
+    position: relative;
+    overflow: hidden;
+    border-radius: 15px;
+}
+
+.a-card img{
+    width: 100%;
+    height: 450px;
+    object-fit: cover;
+    transition: 0.4s;
+}
+
+.a-card:hover img{
+    transform: scale(1.05);
+}
+
+.a-card button{
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* MOST WANTED */
+
+.most-wanted{
+    padding: 60px 50px;
+}
+
+.most-wanted h1{
+    font-size: 45px;
+    margin-bottom: 30px;
+}
+
+.scroll-wrapper{
+    position: relative;
+}
+
+.products-1{
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+}
+
+.products-1::-webkit-scrollbar{
+    display: none;
+}
+
+.card-1{
+    min-width: 280px;
+    border-radius: 15px;
+    overflow: hidden;
+    position: relative;
+}
+
+.card-1 img{
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    transition: 0.4s;
+}
+
+.card-1:hover img{
+    transform: scale(1.05);
+}
+
+.card-1 button{
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: red;
+}
+
+.prev,
+.next{
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+
+    width: 45px;
+    height: 45px;
+
+    border-radius: 50%;
+}
+
+.prev{
+    left: 10px;
+}
+
+.next{
+    right: 10px;
+}
+
+/* OFFER SECTION */
+
+.offer-section{
+    margin: 60px 50px;
+    padding: 40px;
+
+    background: #0f172a;
+    color: white;
+
+    border-radius: 20px;
+
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.offer-image{
+    flex: 1;
+}
+
+.offer-image img{
+    width: 100%;
+    border-radius: 15px;
+}
+
+.offer-content{
+    flex: 1;
+}
+
+.offer-content h1{
+    font-size: 55px;
+}
+
+.offer-content h2{
+    margin-top: 15px;
+}
+
+.offer-content button{
+    margin-top: 20px;
+    background: white;
+    color: black;
+}
+
+/* NEWSLETTER */
+
+.container{
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.container h2{
+    font-size: 45px;
+}
+
+.container h3{
+    margin-top: 10px;
+    font-size: 20px;
+}
+
+.textbox{
+    margin-top: 20px;
+}
+
+.textbox input{
+    width: 70%;
+    padding: 15px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    font-size: 18px;
+}
+
+.container button{
+    margin-top: 20px;
+}
+
+/* FOOTER */
+
+.footer{
+    background: #020617;
+    color: white;
+    padding: 60px 50px;
+}
+
+.footer h1{
+    font-size: 50px;
+}
+
+.footer h2{
+    margin-top: 20px;
+    line-height: 1.6;
+    max-width: 800px;
+}
+
+.social-icons{
+    margin-top: 30px;
+    display: flex;
+    gap: 20px;
+    font-size: 30px;
+}
+
+.footer-bottom{
+    margin-top: 30px;
+}
+
+/* COLLECTION PAGE */
+
+.collection-header{
+    text-align: center;
+    padding: 60px 20px 20px;
+}
+
+.collection-header h1{
+    font-size: 55px;
+}
+
+.search-container{
+    padding: 20px 50px;
+}
+
+.search-box{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    border: 1px solid #ccc;
+    border-radius: 10px;
+
+    padding: 14px 20px;
+}
+
+.search-box input{
+    width: 100%;
+    border: none;
+    outline: none;
+    font-size: 18px;
+}
+
+.main-container{
+    display: flex;
+    gap: 30px;
+    padding: 30px 50px 60px;
+}
+
+.sidebar{
+    width: 250px;
+}
+
+.sidebar h2{
+    margin-bottom: 15px;
+}
+
+.sidebar label{
+    display: block;
+    margin-bottom: 15px;
+    font-size: 18px;
+}
+
+.product-container{
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(260px,280px));
+    gap: 25px;
+    justify-content: start;
+    align-items: start;
+}
+
+.product{
+    border-radius: 15px;
+    overflow: hidden;
+    background: white;
+    border: 1px solid #e5e7eb;
+    transition: 0.3s;
+}
+
+.product:hover{
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.product-image{
+    overflow: hidden;
+}
+
+.product img{
+    width: 100%;
+    height: 280px;
+    object-fit: contain;
+    background: #f8fafc;
+    transition: 0.4s;
+}
+
+.product:hover img{
+    transform: scale(1.05);
+}
+
+.product-content{
+    padding: 20px;
+}
+
+.product-content h2{
+    font-size: 24px;
+}
+
+.product-content p{
+    margin-top: 10px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.product-content button{
+    margin-top: 15px;
+    width: 100%;
+}
+
+/* CONTACT PAGE */
+
+.contact-header{
+    text-align: center;
+    padding: 60px 20px 20px;
+}
+
+.contact-header h1{
+    font-size: 55px;
+}
+
+.contact-section{
+    padding: 50px;
+}
+
+.contact-box{
+    display: flex;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.left-1,
+.right-1{
+    flex: 1;
+    padding: 50px;
+}
+
+.left-1{
+    background: #1e293b;
+}
+
+.right-1{
+    background: #0f172a;
+    color: white;
+}
+
+.left-1 h2,
+.right-1 h2{
+    margin-bottom: 30px;
+}
+
+.input-box{
+    position: relative;
+    margin-bottom: 30px;
+}
+
+.input-box input,
+.input-box textarea{
+    width: 100%;
+    padding: 15px 0;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #888;
+    outline: none;
+    color: white;
+}
+
+.input-box textarea{
+    resize: none;
+    height: 100px;
+}
+
+.input-box label{
+    position: absolute;
+    left: 0;
+    top: 15px;
+    color: #ccc;
+    transition: 0.3s;
+}
+
+.input-box input:focus ~ label,
+.input-box input:valid ~ label,
+.input-box textarea:focus ~ label,
+.input-box textarea:valid ~ label{
+    top: -10px;
+    font-size: 12px;
+}
+
+.c-button{
+    width: 100%;
+}
+
+.info p{
+    margin-bottom: 20px;
+}
+
+.contact-social{
+    margin-top: 30px;
+    display: flex;
+    gap: 20px;
+    font-size: 28px;
+}
+
+/* RESPONSIVE */
+
+@media screen and (max-width:768px){
+
+    .navbar{
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px;
+    }
+
+    .nav-links{
+        justify-content: center;
+    }
+
+    .hero{
+        height: 70vh;
+    }
+
+    .brand,
+    .features,
+    .new-arrivals,
+    .most-wanted{
+        padding: 40px 20px;
+    }
+
+    .top-text{
+        flex-direction: column;
+    }
+
+    .offer-section{
+        margin: 40px 20px;
+        padding: 25px;
+    }
+
+    .main-container{
+        flex-direction: column;
+        padding: 20px;
+    }
+
+    .sidebar{
+        width: 100%;
+    }
+
+    .contact-box{
+        flex-direction: column;
+    }
+
+    .contact-section{
+        padding: 20px;
+    }
+
+    .textbox input{
+        width: 100%;
+    }
+
+}
+@media screen and (max-width:600px){
+
+    .product-container{
+        grid-template-columns: 1fr;
+    }
+
+}
